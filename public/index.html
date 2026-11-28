@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Dynasty — Donghua Cultivation & Unlimited Tower</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body {
+      background: radial-gradient(circle at top, #1b2238 0%, #0b0e17 70%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    .card {
+      background: rgba(20, 27, 45, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    h1 { font-size: 1.5rem; color: #fbbf24; margin-bottom: 4px; }
+    .sub { color: #94a3b8; font-size: 0.9rem; margin-bottom: 14px; }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .stat {
+      background: rgba(15, 23, 42, 0.85);
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .stat span { display: block; font-size: 0.75rem; color: #94a3b8; }
+    .stat strong { font-size: 1.05rem; color: #38bdf8; }
+    .bar-wrap {
+      background: #1e293b;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 14px;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #fbbf24);
+      transition: width 0.3s ease;
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.2s ease;
+    }
+    button:active { transform: scale(0.97); }
+    .btn-cultivate { background: #0284c7; color: #fff; }
+    .btn-break { background: #d97706; color: #fff; }
+    .btn-tower { background: #7c3aed; color: #fff; }
+    .btn-pill { background: #059669; color: #fff; }
+    .btn-reset { background: #334155; color: #e2e8f0; }
+    .log-box {
+      background: #070a12;
+      border: 1px solid rgba(148, 163, 184, 0.15);
+      border-radius: 12px;
+      padding: 14px;
+      min-height: 150px;
+      max-height: 280px;
+      overflow-y: auto;
+      white-space: pre-line;
+      line-height: 1.5;
+      font-size: 0.92rem;
+      color: #e2e8f0;
+    }
+    .wa-note { font-size: 0.85rem; color: #cbd5e1; line-height: 1.5; }
+    code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 6px; color: #fde68a; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>🐉 The Dynasty — Cultivation Web</h1>
+      <div class="sub">Kultivasi Realm, Alkimia &amp; Unlimited Demon Pagoda Tower</div>
+
+      <div class="stats-grid">
+        <div class="stat"><span>Realm</span><strong id="realmName">Qi Condensation (Lian Qi)</strong></div>
+        <div class="stat"><span>Unlimited Tower</span><strong id="towerFloor">Lantai 1 / ∞</strong></div>
+        <div class="stat"><span>Qi</span><strong id="qiText">0 / 100</strong></div>
+        <div class="stat"><span>Spirit Stones &amp; Buff</span><strong id="stoneText">100 | +0%</strong></div>
+      </div>
+
+      <div class="bar-wrap"><div class="bar-fill" id="qiBar"></div></div>
+
+      <div class="btn-row">
+        <button class="btn-cultivate" onclick="cultivate()">🧘 Kultivasi</button>
+        <button class="btn-break" onclick="breakthrough()">⚡ Terobos Realm</button>
+        <button class="btn-tower" onclick="climbTower()">🗼 Panjat Tower</button>
+        <button class="btn-pill" onclick="craftAndUsePill()">💊 Racik &amp; Pakai Pil</button>
+        <button class="btn-reset" onclick="resetSave()">🔄 Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sub" style="margin-bottom:8px;">📜 Catatan Langit &amp; Animasi Pertarungan</div>
+      <div class="log-box" id="logBox">Selamat datang di The Dynasty. Klik tombol di atas untuk mulai menyerap Qi atau memanjat Tower.</div>
+    </div>
+
+    <div class="card">
+      <div class="wa-note">
+        <strong>Sinkronisasi Command WA (Tanpa <code>/</code>):</strong><br/>
+        Di WhatsApp bot kamu, gunakan perintah yang sama persis: <code>kultivasi</code>, <code>terobos</code>, <code>alkimia</code>, <code>racik foundation_pill</code>, <code>pakai foundation_pill</code>, <code>tower</code>, <code>panjat</code>, dan <code>duel @tag</code>.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REALMS = [
+      { name: "Qi Condensation (Lian Qi)", reqQi: 100, atk: 25, def: 10, hp: 120 },
+      { name: "Foundation Establishment (Zhu Ji)", reqQi: 450, atk: 65, def: 30, hp: 300 },
+      { name: "Core Formation (Jie Dan)", reqQi: 1500, atk: 160, def: 75, hp: 750 },
+      { name: "Golden Core (Jin Dan)", reqQi: 4500, atk: 380, def: 180, hp: 1800 },
+      { name: "Nascent Soul (Yuan Ying)", reqQi: 12000, atk: 880, def: 420, hp: 4200 },
+      { name: "Immortal Emperor (Xian Di)", reqQi: 999999999, atk: 68000, def: 30000, hp: 300000 }
+    ];
+
+    const SKILLS = [
+      "Tebasan Pedang Teratai Biru",
+      "Telapak Penghancur Gunung Tai",
+      "Formasi Sembilan Naga Petir",
+      "Cahaya Pedang Bintang Jatuh"
+    ];
+
+    const STORAGE_KEY = "the_dynasty_web_save_v1";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
+      realmIndex: 0,
+      qi: 0,
+      stones: 100,
+      floor: 1,
+      breakBuff: 0,
+      combatBuff: 0
+    };
+
+    const logBox = document.getElementById("logBox");
+    const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    function save() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      render();
+    }
+
+    function log(msg) {
+      logBox.textContent = msg;
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function render() {
+      const realm = REALMS[state.realmIndex] || REALMS[REALMS.length - 1];
+      const pct = Math.min(100, Math.floor((state.qi / realm.reqQi) * 100));
+      document.getElementById("realmName").textContent = realm.name;
+      document.getElementById("towerFloor").textContent = `Lantai ${state.floor} / ∞`;
+      document.getElementById("qiText").textContent = `${state.qi} / ${realm.reqQi}`;
+      document.getElementById("stoneText").textContent = `${state.stones} | +${Math.round((state.breakBuff + state.combatBuff) * 100)}%`;
+      document.getElementById("qiBar").style.width = `${pct}%`;
+    }
+
+    async function cultivate() {
+      const realm = REALMS[state.realmIndex] || REALMS[REALMS.length - 1];
+      log("🧘 Duduk bersila menyerap Qi langit & bumi...");
+      await sleep(500);
+      log("🌀 Kabut spiritual berpusar masuk ke Dantian...");
+      await sleep(500);
+
+      const gain = Math.floor((35 + Math.random() * 25) * (1 + state.realmIndex * 0.45));
+      state.qi += gain;
+      save();
+      log(`✅ Meditasi selesai! Mendapat +${gain} Qi (Total: ${state.qi} Qi).`);
+    }
+
+    async function breakthrough() {
+      if (state.realmIndex >= REALMS.length - 1) {
+        return log("👑 Kamu sudah mencapai realm tertinggi!");
+      }
+      const cur = REALMS[state.realmIndex];
+      if (state.qi < cur.reqQi) {
+        return log(`⚠️ Qi belum cukup! Butuh ${cur.reqQi} Qi, punyamu baru ${state.qi} Qi.`);
+      }
+
+      log("⚡ Awan kesengsaraan menggulung di langit...");
+      await sleep(600);
+      log("🌩️ BOOM!! Petir tribulation menyambar Dantian!");
+      await sleep(600);
+
+      const chance = Math.min(0.98, Math.max(0.35, 0.8 - state.realmIndex * 0.05) + state.breakBuff);
+      state.breakBuff = 0;
+
+      if (Math.random() < chance) {
+        state.qi -= cur.reqQi;
+        state.realmIndex += 1;
+        save();
+        log(`🌟 TEROBOSAN BERHASIL! Naik ke realm ${REALMS[state.realmIndex].name}!`);
+      } else {
+        const lost = Math.floor(cur.reqQi * 0.25);
+        state.qi = Math.max(0, state.qi - lost);
+        save();
+        log(`💥 QI DEVIATION! Terobosan gagal, kehilangan ${lost} Qi.`);
+      }
+    }
+
+    async function climbTower() {
+      const realm = REALMS[state.realmIndex] || REALMS[REALMS.length - 1];
+      const floor = state.floor;
+      const isBoss = floor % 10 === 0;
+      const mult = Math.pow(1.14, floor - 1);
+
+      const pAtk = Math.floor(realm.atk * (1 + floor * 0.03) * (1 + state.combatBuff));
+      const pHp = Math.floor(realm.hp * (1 + floor * 0.03) * (1 + state.combatBuff));
+      const eAtk = Math.floor((isBoss ? 48 : 22) * mult);
+      const eHp = Math.floor((isBoss ? 240 : 110) * mult);
+      const rewardStones = Math.floor((isBoss ? 90 : 25) + floor * 6);
+      const rewardQi = Math.floor((isBoss ? 120 : 30) + floor * 10);
+
+      state.combatBuff = 0;
+
+      log(`🗼 Memasuki Unlimited Tower Lantai ${floor}${isBoss ? " [BOSS]" : ""}...`);
+      await sleep(500);
+      const skill = SKILLS[Math.floor(Math.random() * SKILLS.length)];
+      log(`⚔️ Melancarkan jurus "${skill}" (ATK ${pAtk} vs Musuh HP ${eHp})...`);
+      await sleep(600);
+
+      if (pAtk * 3 + pHp * 0.2 >= eHp + eAtk * 1.5) {
+        state.floor += 1;
+        state.stones += rewardStones;
+        state.qi += rewardQi;
+        save();
+        log(`🏆 Lantai ${floor} ditaklukkan! Naik ke Lantai ${state.floor} (+${rewardStones} Stones, +${rewardQi} Qi).`);
+      } else {
+        save();
+        log(`💀 Kalah melawan penjaga Lantai ${floor}! Tingkatkan Realm atau pakai pil.`);
+      }
+    }
+
+    function craftAndUsePill() {
+      if (state.stones < 120) {
+        return log("💎 Spirit Stones kurang dari 120 untuk meracik Foundation Pill.");
+      }
+      state.stones -= 120;
+      state.breakBuff = Math.min(0.5, state.breakBuff + 0.2);
+      state.combatBuff = Math.min(0.6, state.combatBuff + 0.2);
+      save();
+      log("🔥 Meracik & mengonsumsi Foundation Pill! Peluang terobos +20% dan kekuatan tempur +20%.");
+    }
+
+    function resetSave() {
+      state = { realmIndex: 0, qi: 0, stones: 100, floor: 1, breakBuff: 0, combatBuff: 0 };
+      save();
+      log("🔄 Progress web direset ke awal.");
+    }
+
+    render();
+  </script>
+</body>
+</html>
