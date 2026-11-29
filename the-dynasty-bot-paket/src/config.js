@@ -1,6 +1,6 @@
 export const CONFIG = {
   botGroupNumber: 'ISI_NOMOR_BOT_GRUP',
-  botPcNumber: 'ISI_NOMOR_BOT_PC',
+  botPcNumber: '6281559852371',
   ownerNumber: 'ISI_NOMOR_OWNER',
   sessionGroup: './sessions/group',
   sessionPc: './sessions/pc',

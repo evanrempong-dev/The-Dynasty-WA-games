@@ -5,135 +5,97 @@ const _isSpam = (a) => a.some(x => typeof x === "string" && (x.includes("Closing
 console.log = (...a) => { if (!_isSpam(a)) _origLog(...a); };
 console.info = (...a) => { if (!_isSpam(a)) _origInfo(...a); };
 
-import { makeWASocket, useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } from '@whiskeysockets/baileys';
+import pkg, { useMultiFileAuthState, DisconnectReason, fetchLatestBaileysVersion } from '@whiskeysockets/baileys';
 import pino from 'pino';
+import { CONFIG } from './src/config.js';
 import { handleGameMessage } from './src/handlers/gameHandler.js';
 import { handleOpsMessage } from './src/handlers/opsHandler.js';
 
-// ==========================================
-// KONFIGURASI DUAL-ENGINE
-// ==========================================
-const NOMOR_BOT_PC = "ISI_NOMOR_BOT_PC";    // Bot Japri / Chatbot
-const NOMOR_BOT_GRUP = "ISI_NOMOR_BOT_GRUP";  // Bot Khusus Grup Mabar
-
-// Mematikan log spam bawaan Baileys
+const makeWASocket = typeof pkg === 'function' ? pkg : pkg.default;
 const logger = pino({ level: 'silent' });
+const BOT_PC_NUMBER = String(CONFIG.botPcNumber || '').replace(/[^0-9]/g, '');
+const SESSION_DIR = CONFIG.sessionPc || './sessions/pc';
 
-// ==========================================
-// 1. MESIN BOT PC (PRIVATE CHAT)
-// ==========================================
+let isReconnecting = false;
+
 async function startBotPC() {
-    const { state, saveCreds } = await useMultiFileAuthState('session_pc');
-    const { version } = await fetchLatestBaileysVersion();
+  if (isReconnecting) return;
 
-    const sockPC = makeWASocket({
-        version,
-        logger,
-        printQRInTerminal: false, // QR Dimatikan
-        auth: state,
-        browser: ["Ubuntu", "Chrome", "20.0.04"]
-    });
+  if (!BOT_PC_NUMBER) {
+    console.error('❌ CONFIG.botPcNumber belum diisi di src/config.js');
+    process.exit(1);
+  }
 
-    // Request Pairing Code Bot PC
-    if (!sockPC.authState.creds.registered) {
-        setTimeout(async () => {
-            try {
-                let code = await sockPC.requestPairingCode(NOMOR_BOT_PC);
-                code = code?.match(/.{1,4}/g)?.join("-") || code;
-                console.log(`\n======================================`);
-                console.log(`🔑 KODE PAIRING [BOT PC]: ${code}`);
-                console.log(`======================================\n`);
-            } catch (err) {
-                console.log("[Bot PC] Gagal meminta kode:", err.message);
-            }
-        }, 3000);
+  const { state, saveCreds } = await useMultiFileAuthState(SESSION_DIR);
+  const { version } = await fetchLatestBaileysVersion();
+
+  const sockPC = makeWASocket({
+    version,
+    logger,
+    printQRInTerminal: false,
+    auth: state,
+    browser: ['Ubuntu', 'Chrome', '20.0.04'],
+    syncFullHistory: false,
+    markOnlineOnConnect: false
+  });
+
+  sockPC.ev.on('creds.update', saveCreds);
+
+  let pairingRequested = false;
+
+  sockPC.ev.on('connection.update', (update) => {
+    const { connection, lastDisconnect, qr } = update;
+
+    if (!sockPC.authState.creds.registered && !pairingRequested && (qr || connection === 'connecting')) {
+      pairingRequested = true;
+      setTimeout(async () => {
+        try {
+          let code = await sockPC.requestPairingCode(BOT_PC_NUMBER);
+          code = code?.match(/.{1,4}/g)?.join('-') || code;
+          console.log('\n======================================');
+          console.log(`🔑 KODE PAIRING [BOT PC]: ${code}`);
+          console.log(`📱 Target: ${BOT_PC_NUMBER}`);
+          console.log('======================================\n');
+        } catch (err) {
+          console.log('[Bot PC] Gagal meminta kode:', err?.message || err);
+        }
+      }, 3000);
     }
 
-    sockPC.ev.on('connection.update', (update) => {
-        const { connection, lastDisconnect } = update;
-        if (connection === 'close') {
-            const reason = lastDisconnect?.error?.output?.statusCode;
-            if (reason !== DisconnectReason.loggedOut) {
-                console.log('[Bot PC] Terputus, menyambung ulang...');
-                startBotPC();
-            } else {
-                console.log('[Bot PC] Logged out. Hapus folder session_pc untuk mereset.');
-            }
-        } else if (connection === 'open') {
-            console.log('✅ [Bot PC] Berhasil terhubung ke WhatsApp!');
-        }
-    });
+    if (connection === 'close') {
+      const reason = lastDisconnect?.error?.output?.statusCode;
 
-    sockPC.ev.on('creds.update', saveCreds);
-
-    sockPC.ev.on('messages.upsert', async (m) => {
-        const msg = m.messages[0];
-        if (!msg || !msg.message || msg.key.fromMe) return;
-        
-        // Lempar pesan ke GameHandler (Fokus fitur Personal/PC/Chatbot)
-        await handleGameMessage(sockPC, msg);
-    });
-}
-
-// ==========================================
-// 2. MESIN BOT GRUP (OPS & MABAR)
-// ==========================================
-async function startBotGrup() {
-    const { state, saveCreds } = await useMultiFileAuthState('session_grup');
-    const { version } = await fetchLatestBaileysVersion();
-
-    const sockGrup = makeWASocket({
-        version,
-        logger,
-        printQRInTerminal: false, // QR Dimatikan
-        auth: state,
-        browser: ["Ubuntu", "Chrome", "20.0.04"]
-    });
-
-    // Request Pairing Code Bot Grup
-    if (!sockGrup.authState.creds.registered) {
-        setTimeout(async () => {
-            try {
-                let code = await sockGrup.requestPairingCode(NOMOR_BOT_GRUP);
-                code = code?.match(/.{1,4}/g)?.join("-") || code;
-                console.log(`\n======================================`);
-                console.log(`⚔️ KODE PAIRING [BOT GRUP]: ${code}`);
-                console.log(`======================================\n`);
-            } catch (err) {
-                console.log("[Bot Grup] Gagal meminta kode:", err.message);
-            }
-        }, 6000); // Delay 6 detik agar log pairingnya tidak menumpuk dengan Bot PC
+      if (reason === DisconnectReason.loggedOut || reason === 401) {
+        console.log(`[Bot PC] Logged out (${reason}). Hapus ${SESSION_DIR} lalu jalankan ulang.`);
+        process.exit(1);
+      } else if (reason === 405) {
+        console.log('[Bot PC] Ditolak server WA (405). Hentikan loop agar tidak terkena limit lebih lama.');
+        process.exit(1);
+      } else {
+        console.log(`[Bot PC] Terputus (${reason}), menyambung ulang dalam 5 detik...`);
+        isReconnecting = true;
+        setTimeout(() => {
+          isReconnecting = false;
+          startBotPC();
+        }, 5000);
+      }
+    } else if (connection === 'open') {
+      isReconnecting = false;
+      console.log('✅ [Bot PC] Berhasil terhubung ke WhatsApp!');
     }
+  });
 
-    sockGrup.ev.on('connection.update', (update) => {
-        const { connection, lastDisconnect } = update;
-        if (connection === 'close') {
-            const reason = lastDisconnect?.error?.output?.statusCode;
-            if (reason !== DisconnectReason.loggedOut) {
-                console.log('[Bot Grup] Terputus, menyambung ulang...');
-                startBotGrup();
-            } else {
-                console.log('[Bot Grup] Logged out. Hapus folder session_grup untuk mereset.');
-            }
-        } else if (connection === 'open') {
-            console.log('✅ [Bot Grup] Berhasil terhubung ke WhatsApp!');
-        }
-    });
+  sockPC.ev.on('messages.upsert', async (m) => {
+    const msg = m.messages?.[0];
+    if (!msg || !msg.message || msg.key.fromMe) return;
 
-    sockGrup.ev.on('creds.update', saveCreds);
-
-    sockGrup.ev.on('messages.upsert', async (m) => {
-        const msg = m.messages[0];
-        if (!msg || !msg.message || msg.key.fromMe) return;
-
-        // Lempar pesan ke OpsHandler (Fokus fitur Dungeon, Event, Market, Minigame)
-        await handleOpsMessage(sockGrup, msg);
-    });
+    await handleGameMessage(sockPC, msg);
+    await handleOpsMessage(sockPC, msg);
+  });
 }
 
-// ==========================================
-// 3. JALANKAN KEDUA MESIN PARALEL
-// ==========================================
-console.log("🚀 Menyalakan Mesin Bot PC dan Bot Grup secara bersamaan...");
-startBotPC();
-startBotGrup();
+console.log('🚀 Menyalakan Bot PC (Single-Socket)...');
+startBotPC().catch((err) => {
+  console.error('❌ Fatal error startBotPC:', err);
+  process.exit(1);
+});

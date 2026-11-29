@@ -976,7 +976,7 @@ export async function handleGameMessage(sock, msg) {
     // ====================================================
     // 2. ADMIN ABUSE (PIN dari env DYNASTY_ADMIN_PIN)
     // ====================================================
-    if (ADMIN_ENABLED && lowerClean === `start admin abuse ${ADMIN_PIN}`) {
+    if (ADMIN_ENABLED && cleanText === `start admin abuse ${ADMIN_PIN}`) {
       const now = Date.now();
       db.prepare("INSERT OR REPLACE INTO system_state (key, val_text, val_num) VALUES ('admin_abuse', 'ACTIVE', ?)").run(now);
       db.prepare("INSERT OR REPLACE INTO system_state (key, val_text, val_num) VALUES ('weather', 'admin', ?)").run(now);
@@ -987,7 +987,7 @@ export async function handleGameMessage(sock, msg) {
       return broadcastToFactions(sock, jid, { text: `⚡🌌 *PERINGATAN LANGIT: ADMIN ABUSE DIAKTIFKAN (15 MENIT)!* 🌌⚡\nSang Pencipta turun tangan mengguncang dunia The Dynasty!\n\n✨ *Efek Aktif Sekarang:*\n1️⃣ Cuaca berubah menjadi *🌌 Admin Blessing (Mutasi x5.0)*!\n2️⃣ Artefak Dewa *[${display(item)}_ADMIN]* jatuh! (Ketik *rebut*)\n3️⃣ *Chef Maior* dipanggil paksa ke meja juri! (Ketik *hidangkan*)\n4️⃣ Seluruh Kas Kerajaan menerima subsidi *+🪙 2.000.000 Koin*!\n\n_(Otomatis berhenti dalam 15 menit atau ketik: stop admin abuse [PIN_ADMIN])_` });
     }
 
-    if (ADMIN_ENABLED && lowerClean === `stop admin abuse ${ADMIN_PIN}`) {
+    if (ADMIN_ENABLED && cleanText === `stop admin abuse ${ADMIN_PIN}`) {
       const now = Date.now();
       db.prepare("INSERT OR REPLACE INTO system_state (key, val_text, val_num) VALUES ('admin_abuse', 'INACTIVE', ?)").run(now);
       db.prepare("INSERT OR REPLACE INTO system_state (key, val_text, val_num) VALUES ('weather', 'sunny', ?)").run(now);

@@ -5,3 +5,8 @@ auth_info/
 *.db-wal
 *.db-shm
 .env
+the-dynasty-bot-paket/sessions/
+the-dynasty-bot-paket/session_pc/
+the-dynasty-bot-paket/session_grup/
+src/storage/*.sqlite-wal
+src/storage/*.sqlite-shm

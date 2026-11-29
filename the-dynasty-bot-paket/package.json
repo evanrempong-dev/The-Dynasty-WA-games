@@ -11,10 +11,15 @@
   "dependencies": {
     "@hapi/boom": "^10.0.1",
     "@supabase/supabase-js": "^2.119.0",
-    "@whiskeysockets/baileys": "^7.0.0-rc14",
+    "@whiskeysockets/baileys": "^6.7.22",
     "better-sqlite3": "^13.0.3",
     "code-terminal": "^1.0.2",
     "node-cron": "^4.6.0",
     "pino": "^10.4.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.0.3": true,
+    "@whiskeysockets/baileys@7.0.0-rc14": true,
+    "protobufjs@7.6.6": true
   }
 }
