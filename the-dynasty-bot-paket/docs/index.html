@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Dynasty — Cultivation & Upgrade Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #070b10;
+      --bg-card: rgba(17, 25, 36, 0.86);
+      --bg-card-hover: rgba(24, 35, 50, 0.95);
+      --line: rgba(148, 163, 184, 0.16);
+      --line-gold: rgba(245, 194, 88, 0.42);
+      --jade: #22c55e;
+      --jade-soft: rgba(34, 197, 94, 0.14);
+      --cyan: #38bdf8;
+      --gold: #f5c258;
+      --gold-soft: rgba(245, 194, 88, 0.14);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 12%, rgba(34, 197, 94, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 18%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(245, 194, 88, 0.10), transparent 45%),
+        var(--bg-deep);
+      padding: 20px 14px 44px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      background: linear-gradient(135deg, rgba(245, 194, 88, 0.22), rgba(34, 197, 94, 0.22));
+      border: 1px solid var(--line-gold);
+      box-shadow: 0 0 20px rgba(245, 194, 88, 0.16);
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      color: var(--gold);
+      margin: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin: 2px 0 0;
+    }
+
+    .wa-pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wa-input {
+      background: rgba(7, 11, 16, 0.75);
+      border: 1px solid var(--line);
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      width: 155px;
+      outline: none;
+    }
+
+    .wa-input:focus {
+      border-color: var(--cyan);
+    }
+
+    .btn {
+      border: 1px solid var(--line);
+      background: rgba(30, 41, 59, 0.75);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      border-color: rgba(248, 250, 252, 0.35);
+      background: rgba(51, 65, 85, 0.85);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-cultivate {
+      background: linear-gradient(135deg, rgba(22, 163, 74, 0.28), rgba(14, 116, 144, 0.28));
+      border-color: rgba(34, 197, 94, 0.55);
+      color: #bbf7d0;
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.15);
+    }
+
+    .btn-cultivate:hover:not(:disabled) {
+      box-shadow: 0 8px 26px rgba(34, 197, 94, 0.26);
+    }
+
+    .btn-breakthrough {
+      background: linear-gradient(135deg, rgba(245, 194, 88, 0.26), rgba(234, 88, 12, 0.22));
+      border-color: var(--line-gold);
+      color: #fde68a;
+    }
+
+    .btn-wa {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      border-color: #4ade80;
+      color: #ffffff;
+      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.28);
+    }
+
+    .btn-wa:hover {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+    }
+
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 820px) {
+      .grid-main {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .section-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--gold);
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--line-gold);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(34, 197, 94, 0.18), transparent 55%),
+        linear-gradient(180deg, #0b1320 0%, #091514 65%, #0c1d18 100%);
+      padding: 20px 16px;
+      min-height: 215px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .aura-ring {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), rgba(34, 197, 94, 0.08) 65%, transparent 72%);
+      box-shadow: 0 0 32px rgba(34, 197, 94, 0.28), inset 0 0 18px rgba(245, 194, 88, 0.22);
+      animation: floatAura 3.4s ease-in-out infinite;
+    }
+
+    .aura-ring::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1px dashed rgba(245, 194, 88, 0.45);
+      animation: spinSlow 14s linear infinite;
+    }
+
+    .avatar-glyph {
+      font-size: 2.5rem;
+      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
+    }
+
+    @keyframes floatAura {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .realm-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fde68a;
+      background: var(--gold-soft);
+      border: 1px solid var(--line-gold);
+    }
+
+    .progress-wrap {
+      width: 100%;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22c55e, #38bdf8, #f5c258);
+      transition: width 0.35s ease;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .stat-box {
+      background: rgba(10, 15, 24, 0.72);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .stat-k {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .stat-v {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .upgrade-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .upgrade-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(10, 15, 24, 0.72);
+      border: 1px solid var(--line);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .upgrade-item:hover {
+      border-color: rgba(148, 163, 184, 0.34);
+      background: var(--bg-card-hover);
+    }
+
+    .upgrade-name {
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .upgrade-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .sync-box {
+      background: rgba(8, 13, 20, 0.82);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cmd-preview {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: #7dd3fc;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px dashed rgba(56, 189, 248, 0.35);
+      word-break: break-all;
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 150px;
+      overflow-y: auto;
+      font-size: 0.78rem;
+    }
+
+    .log-entry {
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: rgba(10, 15, 24, 0.65);
+      border-left: 3px solid var(--jade);
+      color: var(--muted);
+    }
+
+    .log-entry strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🏯</div>
+        <div>
+          <h1 class="brand-title">THE DYNASTY</h1>
+          <p class="brand-sub">Panel Kultivasi, Upgrade & Sinkronisasi WA — Klik saja, tanpa ribet ngetik</p>
+        </div>
+      </div>
+
+      <div class="wa-pill-group">
+        <input id="wa-number" class="wa-input" type="text" value="6281559852371" aria-label="Nomor WhatsApp Bot" />
+        <a id="wa-send-btn" class="btn btn-wa" href="#" target="_blank" rel="noopener">💬 Kirim ke WA</a>
+      </div>
+    </div>
+
+    <div class="grid-main">
+      <div class="card">
+        <div class="section-title">
+          <span>Status Kultivasi</span>
+          <span id="sync-badge" style="font-size: 0.74rem; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--cyan);">● Siap Sinkron</span>
+        </div>
+
+        <div class="stage">
+          <div class="aura-ring">
+            <span class="avatar-glyph" id="avatar-glyph">🧙‍♂️</span>
+          </div>
+          <div class="realm-chip" id="realm-label">Qi Condensation — Tahap Awal</div>
+          <div style="font-size: 0.82rem; color: var(--muted);" id="power-summary">Kekuatan Roh: 120 • Pasif +3 Qi/detik</div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span>Progres Realm</span>
+            <span id="qi-text">0 / 100 Qi</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="qi-bar"></div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-k">Spirit Stones</span>
+            <span class="stat-v" id="stat-stones" style="color: var(--gold);">25</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-k">Per Klik</span>
+            <span class="stat-v" id="stat-per-click" style="color: #86efac;">+12 Qi</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-k">Tahap</span>
+            <span class="stat-v" id="stat-stage" style="color: var(--cyan);">Lv. 1</span>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-cultivate" class="btn btn-cultivate">✨ Kultivasi Sekarang</button>
+          <button id="btn-breakthrough" class="btn btn-breakthrough" disabled>⚡ Terobosan Realm</button>
+        </div>
+
+        <div class="sync-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted);">
+            <span>Perintah Siap Kirim ke Bot WA</span>
+            <button id="btn-copy-cmd" class="btn" style="padding: 4px 9px; font-size: 0.74rem;">Salin</button>
+          </div>
+          <div class="cmd-preview" id="cmd-preview">.kultivasi</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="section-title">Upgrade Path & Meridian</h2>
+        <div class="upgrade-list" id="upgrade-list"></div>
+
+        <h2 class="section-title" style="margin-top: 4px;">Catatan Aktivitas</h2>
+        <div class="log-list" id="log-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const REALMS = [
+      { name: 'Qi Condensation — Tahap Awal', reqQi: 100, glyph: '🧙‍♂️', mult: 1.0 },
+      { name: 'Qi Condensation — Puncak', reqQi: 220, glyph: '🥋', mult: 1.35 },
+      { name: 'Foundation Establishment', reqQi: 450, glyph: '⚔️', mult: 1.8 },
+      { name: 'Golden Core', reqQi: 850, glyph: '🌟', mult: 2.5 },
+      { name: 'Nascent Soul', reqQi: 1500, glyph: '🐉', mult: 3.6 }
+    ];
+
+    const UPGRADES = [
+      {
+        id: 'meridian',
+        title: 'Buka Meridian Roh',
+        desc: 'Menambah hasil Qi tiap klik',
+        baseCost: 15,
+        costScale: 1.55,
+        level: 0
+      },
+      {
+        id: 'gathering',
+        title: 'Formasi Penyerap Qi',
+        desc: 'Menambah aliran Qi pasif tiap detik',
+        baseCost: 25,
+        costScale: 1.6,
+        level: 0
+      },
+      {
+        id: 'pill',
+        title: 'Tungku Pil & Batu Roh',
+        desc: 'Menambah bonus Spirit Stones saat kultivasi',
+        baseCost: 30,
+        costScale: 1.65,
+        level: 0
+      }
+    ];
+
+    const state = {
+      realmIndex: 0,
+      qi: 0,
+      stones: 25,
+      lastAction: 'kultivasi'
+    };
+
+    const el = {
+      waNumber: document.getElementById('wa-number'),
+      waSendBtn: document.getElementById('wa-send-btn'),
+      btnCopyCmd: document.getElementById('btn-copy-cmd'),
+      cmdPreview: document.getElementById('cmd-preview'),
+      avatarGlyph: document.getElementById('avatar-glyph'),
+      realmLabel: document.getElementById('realm-label'),
+      powerSummary: document.getElementById('power-summary'),
+      qiText: document.getElementById('qi-text'),
+      qiBar: document.getElementById('qi-bar'),
+      statStones: document.getElementById('stat-stones'),
+      statPerClick: document.getElementById('stat-per-click'),
+      statStage: document.getElementById('stat-stage'),
+      btnCultivate: document.getElementById('btn-cultivate'),
+      btnBreakthrough: document.getElementById('btn-breakthrough'),
+      upgradeList: document.getElementById('upgrade-list'),
+      logList: document.getElementById('log-list'),
+      syncBadge: document.getElementById('sync-badge')
+    };
+
+    function getUpgradeLevel(id) {
+      return UPGRADES.find((u) => u.id === id)?.level || 0;
+    }
+
+    function getUpgradeCost(upg) {
+      return Math.round(upg.baseCost * Math.pow(upg.costScale, upg.level));
+    }
+
+    function getPerClickQi() {
+      const realm = REALMS[state.realmIndex];
+      const base = 12 + getUpgradeLevel('meridian') * 7;
+      return Math.round(base * realm.mult);
+    }
+
+    function getPassiveQiPerSec() {
+      const realm = REALMS[state.realmIndex];
+      const base = 2 + getUpgradeLevel('gathering') * 3;
+      return Number((base * realm.mult * 0.6).toFixed(1));
+    }
+
+    function getStoneGain() {
+      return 3 + getUpgradeLevel('pill') * 3;
+    }
+
+    function getPowerScore() {
+      const upgSum = UPGRADES.reduce((acc, u) => acc + u.level * 45, 0);
+      return Math.round(120 + state.realmIndex * 180 + state.qi * 0.4 + upgSum);
+    }
+
+    function addLog(title, detail) {
+      const item = document.createElement('div');
+      item.className = 'log-entry';
+      item.innerHTML = `<strong>${title}</strong> — ${detail}`;
+      el.logList.prepend(item);
+      while (el.logList.children.length > 8) {
+        el.logList.removeChild(el.logList.lastChild);
+      }
+    }
+
+    function buildWACommand() {
+      const realm = REALMS[state.realmIndex];
+      const uMeridian = getUpgradeLevel('meridian');
+      const uGathering = getUpgradeLevel('gathering');
+      const uPill = getUpgradeLevel('pill');
+
+      if (state.lastAction === 'breakthrough') {
+        return `.terobosan | realm:${realm.name} | qi:${Math.floor(state.qi)} | stones:${state.stones}`;
+      }
+      if (state.lastAction === 'upgrade') {
+        return `.upgrade | m:${uMeridian} g:${uGathering} p:${uPill} | stones:${state.stones}`;
+      }
+      return `.kultivasi | realm:${realm.name} | qi:${Math.floor(state.qi)}/${realm.reqQi} | stones:${state.stones}`;
+    }
+
+    function updateWALinks() {
+      const phone = el.waNumber.value.replace(/[^0-9]/g, '') || '6281559852371';
+      const cmd = buildWACommand();
+      el.cmdPreview.textContent = cmd;
+      el.waSendBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(cmd)}`;
+    }
+
+    function renderUpgrades() {
+      el.upgradeList.innerHTML = '';
+      UPGRADES.forEach((upg) => {
+        const cost = getUpgradeCost(upg);
+        const canAfford = state.stones >= cost;
+
+        const row = document.createElement('div');
+        row.className = 'upgrade-item';
+        row.innerHTML = `
+          <div>
+            <div class="upgrade-name">${upg.title} <span style="color: var(--cyan); font-size: 0.78rem;">Lv.${upg.level}</span></div>
+            <div class="upgrade-desc">${upg.desc}</div>
+          </div>
+          <button class="btn" ${canAfford ? '' : 'disabled'} data-id="${upg.id}">
+            💎 ${cost}
+          </button>
+        `;
+
+        row.querySelector('button').addEventListener('click', () => {
+          if (state.stones < cost) return;
+          state.stones -= cost;
+          upg.level += 1;
+          state.lastAction = 'upgrade';
+          addLog(upg.title, `Naik ke Lv.${upg.level} (-${cost} Spirit Stones)`);
+          renderAll();
+        });
+
+        el.upgradeList.appendChild(row);
+      });
+    }
+
+    function renderAll() {
+      const realm = REALMS[state.realmIndex];
+      const perClick = getPerClickQi();
+      const passiveSec = getPassiveQiPerSec();
+      const pct = Math.min(100, Math.round((state.qi / realm.reqQi) * 100));
+      const canBreakthrough = state.qi >= realm.reqQi && state.realmIndex < REALMS.length - 1;
+
+      el.avatarGlyph.textContent = realm.glyph;
+      el.realmLabel.textContent = realm.name;
+      el.powerSummary.textContent = `Kekuatan Roh: ${getPowerScore()} • Pasif +${passiveSec} Qi/detik`;
+      el.qiText.textContent = `${Math.floor(state.qi)} / ${realm.reqQi} Qi (${pct}%)`;
+      el.qiBar.style.width = `${pct}%`;
+
+      el.statStones.textContent = state.stones;
+      el.statPerClick.textContent = `+${perClick} Qi`;
+      el.statStage.textContent = `Lv. ${state.realmIndex + 1}`;
+
+      el.btnBreakthrough.disabled = !canBreakthrough;
+
+      renderUpgrades();
+      updateWALinks();
+    }
+
+    el.btnCultivate.addEventListener('click', () => {
+      const realm = REALMS[state.realmIndex];
+      const gainQi = getPerClickQi();
+      const gainStones = getStoneGain();
+      state.qi = Math.min(realm.reqQi, state.qi + gainQi);
+      state.stones += gainStones;
+      state.lastAction = 'kultivasi';
+      addLog('Kultivasi Berhasil', `+${gainQi} Qi dan +${gainStones} Spirit Stones`);
+      renderAll();
+    });
+
+    el.btnBreakthrough.addEventListener('click', () => {
+      const realm = REALMS[state.realmIndex];
+      if (state.qi < realm.reqQi || state.realmIndex >= REALMS.length - 1) return;
+      state.qi = 0;
+      state.realmIndex += 1;
+      state.stones += 15;
+      state.lastAction = 'breakthrough';
+      addLog('Terobosan Realm!', `Masuk ke ${REALMS[state.realmIndex].name} (+15 Spirit Stones)`);
+      renderAll();
+    });
+
+    el.waNumber.addEventListener('input', updateWALinks);
+
+    el.btnCopyCmd.addEventListener('click', async () => {
+      const text = buildWACommand();
+      try {
+        await navigator.clipboard.writeText(text);
+        el.btnCopyCmd.textContent = 'Tersalin!';
+        setTimeout(() => { el.btnCopyCmd.textContent = 'Salin'; }, 1400);
+      } catch {
+        addLog('Info', `Perintah siap pakai: ${text}`);
+      }
+    });
+
+    // Aliran Qi pasif ringan tiap detik
+    setInterval(() => {
+      const realm = REALMS[state.realmIndex];
+      const passive = getPassiveQiPerSec();
+      if (state.qi < realm.reqQi) {
+        state.qi = Math.min(realm.reqQi, Number((state.qi + passive).toFixed(1)));
+        const pct = Math.min(100, Math.round((state.qi / realm.reqQi) * 100));
+        el.qiText.textContent = `${Math.floor(state.qi)} / ${realm.reqQi} Qi (${pct}%)`;
+        el.qiBar.style.width = `${pct}%`;
+        el.btnBreakthrough.disabled = !(state.qi >= realm.reqQi && state.realmIndex < REALMS.length - 1);
+      }
+    }, 1000);
+
+    // Opsional sinkronisasi awal jika bot mengekspor world-state.json
+    fetch('./world-state.json')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        if (typeof data.realmIndex === 'number' && REALMS[data.realmIndex]) {
+          state.realmIndex = data.realmIndex;
+        }
+        if (typeof data.qi === 'number') state.qi = data.qi;
+        if (typeof data.stones === 'number') state.stones = data.stones;
+        el.syncBadge.textContent = '● Tersinkron Bot';
+        el.syncBadge.style.color = '#86efac';
+        addLog('Sinkronisasi Snapshot', 'Data awal dimuat dari bot WA.');
+        renderAll();
+      })
+      .catch(() => {});
+
+    addLog('Selamat Datang', 'Klik Kultivasi atau Upgrade untuk menaikkan progres lalu kirim ke WA.');
+    renderAll();
+  </script>
+</body>
+</html>
