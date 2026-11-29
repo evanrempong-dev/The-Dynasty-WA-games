@@ -3,29 +3,27 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>The Dynasty — Cultivation & Upgrade Hub</title>
+  <title>Markas Besar V18 — The Dynasty Hub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #070b10;
-      --bg-card: rgba(17, 25, 36, 0.86);
-      --bg-card-hover: rgba(24, 35, 50, 0.95);
+      --bg: #070b10;
+      --card: rgba(15, 23, 34, 0.88);
+      --card-hover: rgba(24, 35, 51, 0.96);
       --line: rgba(148, 163, 184, 0.16);
       --line-gold: rgba(245, 194, 88, 0.42);
-      --jade: #22c55e;
-      --jade-soft: rgba(34, 197, 94, 0.14);
-      --cyan: #38bdf8;
       --gold: #f5c258;
-      --gold-soft: rgba(245, 194, 88, 0.14);
+      --jade: #22c55e;
+      --cyan: #38bdf8;
+      --amber: #fb923c;
+      --rose: #fb7185;
       --text: #f1f5f9;
       --muted: #94a3b8;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -33,22 +31,22 @@
       font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       color: var(--text);
       background:
-        radial-gradient(circle at 18% 12%, rgba(34, 197, 94, 0.14), transparent 36%),
-        radial-gradient(circle at 85% 18%, rgba(56, 189, 248, 0.14), transparent 40%),
-        radial-gradient(circle at 50% 85%, rgba(245, 194, 88, 0.10), transparent 45%),
-        var(--bg-deep);
-      padding: 20px 14px 44px;
+        radial-gradient(circle at 15% 10%, rgba(245, 194, 88, 0.14), transparent 36%),
+        radial-gradient(circle at 85% 14%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(34, 197, 94, 0.10), transparent 45%),
+        var(--bg);
+      padding: 18px 14px 48px;
     }
 
-    .container {
-      max-width: 980px;
+    .wrap {
+      max-width: 1060px;
       margin: 0 auto;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
-    .topbar {
+    .header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -56,698 +54,447 @@
       gap: 12px;
       padding: 14px 18px;
       border-radius: 16px;
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-size: 1.25rem;
-      background: linear-gradient(135deg, rgba(245, 194, 88, 0.22), rgba(34, 197, 94, 0.22));
+      background: var(--card);
       border: 1px solid var(--line-gold);
-      box-shadow: 0 0 20px rgba(245, 194, 88, 0.16);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
     }
 
-    .brand-title {
-      font-family: 'Cinzel', serif;
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      color: var(--gold);
+    .title-group h1 {
       margin: 0;
+      font-family: 'Cinzel', serif;
+      font-size: 1.22rem;
+      color: var(--gold);
+      letter-spacing: 0.6px;
     }
 
-    .brand-sub {
-      font-size: 0.78rem;
+    .title-group p {
+      margin: 3px 0 0;
+      font-size: 0.8rem;
       color: var(--muted);
-      margin: 2px 0 0;
     }
 
-    .wa-pill-group {
-      display: flex;
-      flex-wrap: wrap;
+    .weather-pill {
+      display: inline-flex;
       align-items: center;
       gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: rgba(245, 194, 88, 0.12);
+      border: 1px solid var(--line-gold);
+      color: #fde68a;
     }
 
-    .wa-input {
-      background: rgba(7, 11, 16, 0.75);
+    .wa-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .input, .select {
+      background: rgba(7, 11, 16, 0.82);
       border: 1px solid var(--line);
       color: var(--text);
-      padding: 8px 12px;
+      padding: 8px 11px;
       border-radius: 10px;
+      font-family: inherit;
       font-size: 0.82rem;
-      width: 155px;
       outline: none;
     }
 
-    .wa-input:focus {
+    .input:focus, .select:focus {
       border-color: var(--cyan);
     }
 
     .btn {
       border: 1px solid var(--line);
-      background: rgba(30, 41, 59, 0.75);
+      background: rgba(30, 41, 59, 0.8);
       color: var(--text);
-      padding: 10px 14px;
-      border-radius: 11px;
+      padding: 8px 12px;
+      border-radius: 10px;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 7px;
+      gap: 6px;
       text-decoration: none;
-      transition: transform 0.15s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      transition: transform 0.14s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
-    .btn:hover:not(:disabled) {
+    .btn:hover {
       transform: translateY(-1px);
-      border-color: rgba(248, 250, 252, 0.35);
-      background: rgba(51, 65, 85, 0.85);
+      background: rgba(51, 65, 85, 0.92);
+      border-color: rgba(248, 250, 252, 0.34);
     }
 
-    .btn:active:not(:disabled) {
-      transform: translateY(0);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-cultivate {
-      background: linear-gradient(135deg, rgba(22, 163, 74, 0.28), rgba(14, 116, 144, 0.28));
-      border-color: rgba(34, 197, 94, 0.55);
-      color: #bbf7d0;
-      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.15);
-    }
-
-    .btn-cultivate:hover:not(:disabled) {
-      box-shadow: 0 8px 26px rgba(34, 197, 94, 0.26);
-    }
-
-    .btn-breakthrough {
-      background: linear-gradient(135deg, rgba(245, 194, 88, 0.26), rgba(234, 88, 12, 0.22));
+    .btn-gold {
+      background: linear-gradient(135deg, rgba(245, 194, 88, 0.25), rgba(234, 88, 12, 0.2));
       border-color: var(--line-gold);
-      color: #fde68a;
+      color: #fef08a;
+    }
+
+    .btn-jade {
+      background: linear-gradient(135deg, rgba(34, 197, 94, 0.24), rgba(14, 116, 144, 0.22));
+      border-color: rgba(34, 197, 94, 0.5);
+      color: #bbf7d0;
     }
 
     .btn-wa {
       background: linear-gradient(135deg, #16a34a, #15803d);
       border-color: #4ade80;
-      color: #ffffff;
-      box-shadow: 0 6px 20px rgba(22, 163, 74, 0.28);
+      color: #fff;
+      font-weight: 700;
     }
 
-    .btn-wa:hover {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
+    .cmd-dock {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .grid-main {
+    .cmd-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .cmd-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.86rem;
+      color: #7dd3fc;
+      background: rgba(7, 11, 16, 0.92);
+      border: 1px dashed rgba(56, 189, 248, 0.4);
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      word-break: break-all;
+    }
+
+    .grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 18px;
+      gap: 16px;
     }
 
     @media (min-width: 820px) {
-      .grid-main {
-        grid-template-columns: 1.15fr 0.85fr;
+      .grid {
+        grid-template-columns: repeat(2, 1fr);
       }
     }
 
     .card {
-      background: var(--bg-card);
+      background: var(--card);
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 18px;
-      backdrop-filter: blur(12px);
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+      padding: 16px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-
-    .section-title {
-      font-family: 'Cinzel', serif;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--gold);
-      margin: 0;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .stage {
-      position: relative;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid var(--line-gold);
-      background:
-        radial-gradient(circle at 50% 42%, rgba(34, 197, 94, 0.18), transparent 55%),
-        linear-gradient(180deg, #0b1320 0%, #091514 65%, #0c1d18 100%);
-      padding: 20px 16px;
-      min-height: 215px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 10px;
-    }
-
-    .aura-ring {
-      position: relative;
-      width: 96px;
-      height: 96px;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), rgba(34, 197, 94, 0.08) 65%, transparent 72%);
-      box-shadow: 0 0 32px rgba(34, 197, 94, 0.28), inset 0 0 18px rgba(245, 194, 88, 0.22);
-      animation: floatAura 3.4s ease-in-out infinite;
-    }
-
-    .aura-ring::before {
-      content: "";
-      position: absolute;
-      inset: -6px;
-      border-radius: 50%;
-      border: 1px dashed rgba(245, 194, 88, 0.45);
-      animation: spinSlow 14s linear infinite;
-    }
-
-    .avatar-glyph {
-      font-size: 2.5rem;
-      filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.55));
-    }
-
-    @keyframes floatAura {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .realm-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: #fde68a;
-      background: var(--gold-soft);
-      border: 1px solid var(--line-gold);
-    }
-
-    .progress-wrap {
-      width: 100%;
-    }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.78rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .progress-bar {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(15, 23, 42, 0.9);
-      border: 1px solid var(--line);
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #22c55e, #38bdf8, #f5c258);
-      transition: width 0.35s ease;
-    }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .stat-box {
-      background: rgba(10, 15, 24, 0.72);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    .stat-k {
-      font-size: 0.72rem;
-      color: var(--muted);
-      display: block;
-    }
-
-    .stat-v {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-top: 2px;
-      display: block;
-    }
-
-    .action-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .upgrade-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .upgrade-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
       gap: 12px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(10, 15, 24, 0.72);
-      border: 1px solid var(--line);
-      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .upgrade-item:hover {
-      border-color: rgba(148, 163, 184, 0.34);
-      background: var(--bg-card-hover);
-    }
-
-    .upgrade-name {
-      font-weight: 700;
-      font-size: 0.88rem;
+    .card-title {
+      margin: 0;
+      font-family: 'Cinzel', serif;
+      font-size: 0.96rem;
+      color: var(--gold);
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
     }
 
-    .upgrade-desc {
-      font-size: 0.76rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .sync-box {
-      background: rgba(8, 13, 20, 0.82);
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
+    .chip-row {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
       gap: 8px;
     }
 
-    .cmd-preview {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
-      color: #7dd3fc;
-      background: rgba(15, 23, 42, 0.9);
-      padding: 8px 10px;
-      border-radius: 8px;
-      border: 1px dashed rgba(56, 189, 248, 0.35);
-      word-break: break-all;
+    .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin: 0;
     }
 
-    .log-list {
+    .history {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      max-height: 150px;
+      max-height: 145px;
       overflow-y: auto;
-      font-size: 0.78rem;
     }
 
-    .log-entry {
+    .hist-item {
+      font-size: 0.78rem;
       padding: 7px 10px;
       border-radius: 8px;
-      background: rgba(10, 15, 24, 0.65);
-      border-left: 3px solid var(--jade);
-      color: var(--muted);
+      background: rgba(7, 11, 16, 0.72);
+      border-left: 3px solid var(--gold);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .log-entry strong {
-      color: var(--text);
-      font-weight: 600;
+    .hist-item code {
+      color: #86efac;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
-      <div class="brand">
-        <div class="brand-icon">🏯</div>
-        <div>
-          <h1 class="brand-title">THE DYNASTY</h1>
-          <p class="brand-sub">Panel Kultivasi, Upgrade & Sinkronisasi WA — Klik saja, tanpa ribet ngetik</p>
-        </div>
+  <div class="wrap">
+    <header class="header">
+      <div class="title-group">
+        <h1>📜 MARKAS BESAR (V18)</h1>
+        <p>Panel Aksi Cepat & Generator Command The Dynasty — Klik aksi lalu kirim ke WhatsApp</p>
       </div>
 
-      <div class="wa-pill-group">
-        <input id="wa-number" class="wa-input" type="text" value="6281559852371" aria-label="Nomor WhatsApp Bot" />
-        <a id="wa-send-btn" class="btn btn-wa" href="#" target="_blank" rel="noopener">💬 Kirim ke WA</a>
-      </div>
-    </div>
-
-    <div class="grid-main">
-      <div class="card">
-        <div class="section-title">
-          <span>Status Kultivasi</span>
-          <span id="sync-badge" style="font-size: 0.74rem; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--cyan);">● Siap Sinkron</span>
-        </div>
-
-        <div class="stage">
-          <div class="aura-ring">
-            <span class="avatar-glyph" id="avatar-glyph">🧙‍♂️</span>
-          </div>
-          <div class="realm-chip" id="realm-label">Qi Condensation — Tahap Awal</div>
-          <div style="font-size: 0.82rem; color: var(--muted);" id="power-summary">Kekuatan Roh: 120 • Pasif +3 Qi/detik</div>
-        </div>
-
-        <div class="progress-wrap">
-          <div class="progress-meta">
-            <span>Progres Realm</span>
-            <span id="qi-text">0 / 100 Qi</span>
-          </div>
-          <div class="progress-bar">
-            <div class="progress-fill" id="qi-bar"></div>
-          </div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-box">
-            <span class="stat-k">Spirit Stones</span>
-            <span class="stat-v" id="stat-stones" style="color: var(--gold);">25</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-k">Per Klik</span>
-            <span class="stat-v" id="stat-per-click" style="color: #86efac;">+12 Qi</span>
-          </div>
-          <div class="stat-box">
-            <span class="stat-k">Tahap</span>
-            <span class="stat-v" id="stat-stage" style="color: var(--cyan);">Lv. 1</span>
-          </div>
-        </div>
-
-        <div class="action-row">
-          <button id="btn-cultivate" class="btn btn-cultivate">✨ Kultivasi Sekarang</button>
-          <button id="btn-breakthrough" class="btn btn-breakthrough" disabled>⚡ Terobosan Realm</button>
-        </div>
-
-        <div class="sync-box">
-          <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted);">
-            <span>Perintah Siap Kirim ke Bot WA</span>
-            <button id="btn-copy-cmd" class="btn" style="padding: 4px 9px; font-size: 0.74rem;">Salin</button>
-          </div>
-          <div class="cmd-preview" id="cmd-preview">.kultivasi</div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+        <span class="weather-pill" id="weather-pill">🌦️ ☀️ Sunny (Cerah) • Mutasi x1.5</span>
+        <div class="wa-bar">
+          <input id="wa-phone" class="input" type="text" value="6281559852371" style="width: 145px;" placeholder="628xxx" aria-label="Nomor Bot WA" />
+          <input id="prefix-input" class="input" type="text" value="" style="width: 66px;" placeholder="prefix" title="Kosongkan jika bot V18 tanpa prefix, atau isi . / !" />
+          <a id="wa-send" class="btn btn-wa" href="#" target="_blank" rel="noopener">💬 Kirim ke WA</a>
         </div>
       </div>
+    </header>
 
-      <div class="card">
-        <h2 class="section-title">Upgrade Path & Meridian</h2>
-        <div class="upgrade-list" id="upgrade-list"></div>
-
-        <h2 class="section-title" style="margin-top: 4px;">Catatan Aktivitas</h2>
-        <div class="log-list" id="log-list"></div>
+    <section class="cmd-dock">
+      <div class="cmd-top">
+        <span>Command Terpilih (Siap Kirim ke Bot)</span>
+        <div style="display: flex; gap: 8px;">
+          <button id="btn-copy" class="btn">📋 Salin Command</button>
+        </div>
       </div>
-    </div>
+      <div class="cmd-box">
+        <span id="cmd-output">kultivasi</span>
+      </div>
+      <div class="history" id="history-list"></div>
+    </section>
+
+    <main class="grid">
+      <section class="card">
+        <h2 class="card-title"><span>🧘‍♂️ Warga & Kultivasi</span></h2>
+        <p class="hint">Aksi dasar karakter, absen harian, misi, dan kultivasi AFK.</p>
+        <div class="chip-row" data-group="warga">
+          <button class="btn btn-gold" data-cmd="daftar">daftar</button>
+          <button class="btn" data-cmd="join">join</button>
+          <button class="btn btn-jade" data-cmd="kultivasi">kultivasi (AFK)</button>
+          <button class="btn btn-gold" data-cmd="terobosan">terobosan</button>
+          <button class="btn" data-cmd="absen">absen</button>
+          <button class="btn" data-cmd="dailymisi">dailymisi</button>
+          <button class="btn" data-cmd="profil">profil</button>
+          <button class="btn" data-cmd="profesi">profesi</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title"><span>⛏️ 6 Divisi SDA (AFK)</span></h2>
+        <p class="hint">Klik divisi untuk menyiapkan command panen / pengumpulan sumber daya.</p>
+        <div class="chip-row">
+          <button class="btn btn-jade" data-cmd="tani">🌾 tani</button>
+          <button class="btn btn-jade" data-cmd="mancing">🎣 mancing</button>
+          <button class="btn btn-jade" data-cmd="nambang">⛏️ nambang</button>
+          <button class="btn btn-jade" data-cmd="lumber">🪵 lumber</button>
+          <button class="btn btn-jade" data-cmd="diving">🤿 diving</button>
+          <button class="btn btn-jade" data-cmd="explore">🧭 explore</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title"><span>🔥 Pabrik, Daur Ulang & Toko</span></h2>
+        <p class="hint">Isi parameter lalu klik susun command agar tidak salah urutan argumen.</p>
+        <div class="form-grid">
+          <input id="item-a" class="input" type="text" placeholder="Bahan A (mis. herbal)" />
+          <input id="item-b" class="input" type="text" placeholder="Bahan B / Jumlah" />
+          <input id="item-c" class="input" type="text" placeholder="Harga (untuk jual)" />
+        </div>
+        <div class="chip-row">
+          <button class="btn btn-gold" id="act-masak">masak [A] + [B]</button>
+          <button class="btn btn-gold" id="act-tempa">tempa [A] + [B]</button>
+          <button class="btn" id="act-lebur">lebur [brg] [jml]</button>
+          <button class="btn" id="act-jual">jual [brg] [jml] [hrg]</button>
+          <button class="btn" data-cmd="gudang">gudang</button>
+          <button class="btn" data-cmd="market">market</button>
+          <button class="btn" data-cmd="bursa">bursa</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2 class="card-title"><span>🏛️ Negara, 12 Pelabuhan & Kuil</span></h2>
+        <p class="hint">Kelola kas negara, upgrade bangunan, pelayaran, pusaka, dan event kuil.</p>
+        <div class="form-grid">
+          <input id="target-input" class="input" type="text" placeholder="Nama / ID / @tag (opsional)" />
+          <input id="amount-input" class="input" type="text" placeholder="Jumlah / Taruhan / Koin" />
+        </div>
+        <div class="chip-row">
+          <button class="btn" data-cmd="kas">kas</button>
+          <button class="btn" data-cmd="bangunan">bangunan</button>
+          <button class="btn btn-gold" id="act-upgrade">upgrade [nama]</button>
+          <button class="btn" data-cmd="peta">peta</button>
+          <button class="btn" data-cmd="pelabuhan">pelabuhan</button>
+          <button class="btn" id="act-kapal">kirimkapal [id]</button>
+          <button class="btn" id="act-duel">duel @tag [taruhan]</button>
+          <button class="btn" data-cmd="pusaka">pusaka</button>
+          <button class="btn" data-cmd="soulshop">soulshop</button>
+          <button class="btn" id="act-soulbuy">soulbuy [id]</button>
+          <button class="btn" data-cmd="war">war</button>
+          <button class="btn" data-cmd="tower">tower</button>
+        </div>
+      </section>
+    </main>
   </div>
 
   <script>
-    const REALMS = [
-      { name: 'Qi Condensation — Tahap Awal', reqQi: 100, glyph: '🧙‍♂️', mult: 1.0 },
-      { name: 'Qi Condensation — Puncak', reqQi: 220, glyph: '🥋', mult: 1.35 },
-      { name: 'Foundation Establishment', reqQi: 450, glyph: '⚔️', mult: 1.8 },
-      { name: 'Golden Core', reqQi: 850, glyph: '🌟', mult: 2.5 },
-      { name: 'Nascent Soul', reqQi: 1500, glyph: '🐉', mult: 3.6 }
-    ];
-
-    const UPGRADES = [
-      {
-        id: 'meridian',
-        title: 'Buka Meridian Roh',
-        desc: 'Menambah hasil Qi tiap klik',
-        baseCost: 15,
-        costScale: 1.55,
-        level: 0
-      },
-      {
-        id: 'gathering',
-        title: 'Formasi Penyerap Qi',
-        desc: 'Menambah aliran Qi pasif tiap detik',
-        baseCost: 25,
-        costScale: 1.6,
-        level: 0
-      },
-      {
-        id: 'pill',
-        title: 'Tungku Pil & Batu Roh',
-        desc: 'Menambah bonus Spirit Stones saat kultivasi',
-        baseCost: 30,
-        costScale: 1.65,
-        level: 0
-      }
-    ];
-
     const state = {
-      realmIndex: 0,
-      qi: 0,
-      stones: 25,
-      lastAction: 'kultivasi'
+      command: 'kultivasi',
+      history: []
     };
 
     const el = {
-      waNumber: document.getElementById('wa-number'),
-      waSendBtn: document.getElementById('wa-send-btn'),
-      btnCopyCmd: document.getElementById('btn-copy-cmd'),
-      cmdPreview: document.getElementById('cmd-preview'),
-      avatarGlyph: document.getElementById('avatar-glyph'),
-      realmLabel: document.getElementById('realm-label'),
-      powerSummary: document.getElementById('power-summary'),
-      qiText: document.getElementById('qi-text'),
-      qiBar: document.getElementById('qi-bar'),
-      statStones: document.getElementById('stat-stones'),
-      statPerClick: document.getElementById('stat-per-click'),
-      statStage: document.getElementById('stat-stage'),
-      btnCultivate: document.getElementById('btn-cultivate'),
-      btnBreakthrough: document.getElementById('btn-breakthrough'),
-      upgradeList: document.getElementById('upgrade-list'),
-      logList: document.getElementById('log-list'),
-      syncBadge: document.getElementById('sync-badge')
+      waPhone: document.getElementById('wa-phone'),
+      prefixInput: document.getElementById('prefix-input'),
+      waSend: document.getElementById('wa-send'),
+      cmdOutput: document.getElementById('cmd-output'),
+      btnCopy: document.getElementById('btn-copy'),
+      historyList: document.getElementById('history-list'),
+      weatherPill: document.getElementById('weather-pill'),
+      itemA: document.getElementById('item-a'),
+      itemB: document.getElementById('item-b'),
+      itemC: document.getElementById('item-c'),
+      targetInput: document.getElementById('target-input'),
+      amountInput: document.getElementById('amount-input')
     };
 
-    function getUpgradeLevel(id) {
-      return UPGRADES.find((u) => u.id === id)?.level || 0;
+    function formatCmd(raw) {
+      const prefix = el.prefixInput.value.trim();
+      const clean = raw.trim();
+      if (!prefix) return clean;
+      if (clean.startsWith(prefix)) return clean;
+      return `${prefix}${clean}`;
     }
 
-    function getUpgradeCost(upg) {
-      return Math.round(upg.baseCost * Math.pow(upg.costScale, upg.level));
-    }
+    function syncCommand(raw, label) {
+      const full = formatCmd(raw);
+      state.command = full;
+      el.cmdOutput.textContent = full;
 
-    function getPerClickQi() {
-      const realm = REALMS[state.realmIndex];
-      const base = 12 + getUpgradeLevel('meridian') * 7;
-      return Math.round(base * realm.mult);
-    }
+      const phone = el.waPhone.value.replace(/[^0-9]/g, '') || '6281559852371';
+      el.waSend.href = `https://wa.me/${phone}?text=${encodeURIComponent(full)}`;
 
-    function getPassiveQiPerSec() {
-      const realm = REALMS[state.realmIndex];
-      const base = 2 + getUpgradeLevel('gathering') * 3;
-      return Number((base * realm.mult * 0.6).toFixed(1));
-    }
-
-    function getStoneGain() {
-      return 3 + getUpgradeLevel('pill') * 3;
-    }
-
-    function getPowerScore() {
-      const upgSum = UPGRADES.reduce((acc, u) => acc + u.level * 45, 0);
-      return Math.round(120 + state.realmIndex * 180 + state.qi * 0.4 + upgSum);
-    }
-
-    function addLog(title, detail) {
-      const item = document.createElement('div');
-      item.className = 'log-entry';
-      item.innerHTML = `<strong>${title}</strong> — ${detail}`;
-      el.logList.prepend(item);
-      while (el.logList.children.length > 8) {
-        el.logList.removeChild(el.logList.lastChild);
+      if (label) {
+        state.history.unshift({ label, full });
+        state.history = state.history.slice(0, 6);
+        renderHistory();
       }
     }
 
-    function buildWACommand() {
-      const realm = REALMS[state.realmIndex];
-      const uMeridian = getUpgradeLevel('meridian');
-      const uGathering = getUpgradeLevel('gathering');
-      const uPill = getUpgradeLevel('pill');
-
-      if (state.lastAction === 'breakthrough') {
-        return `.terobosan | realm:${realm.name} | qi:${Math.floor(state.qi)} | stones:${state.stones}`;
-      }
-      if (state.lastAction === 'upgrade') {
-        return `.upgrade | m:${uMeridian} g:${uGathering} p:${uPill} | stones:${state.stones}`;
-      }
-      return `.kultivasi | realm:${realm.name} | qi:${Math.floor(state.qi)}/${realm.reqQi} | stones:${state.stones}`;
-    }
-
-    function updateWALinks() {
-      const phone = el.waNumber.value.replace(/[^0-9]/g, '') || '6281559852371';
-      const cmd = buildWACommand();
-      el.cmdPreview.textContent = cmd;
-      el.waSendBtn.href = `https://wa.me/${phone}?text=${encodeURIComponent(cmd)}`;
-    }
-
-    function renderUpgrades() {
-      el.upgradeList.innerHTML = '';
-      UPGRADES.forEach((upg) => {
-        const cost = getUpgradeCost(upg);
-        const canAfford = state.stones >= cost;
-
+    function renderHistory() {
+      el.historyList.innerHTML = '';
+      state.history.forEach((item) => {
         const row = document.createElement('div');
-        row.className = 'upgrade-item';
-        row.innerHTML = `
-          <div>
-            <div class="upgrade-name">${upg.title} <span style="color: var(--cyan); font-size: 0.78rem;">Lv.${upg.level}</span></div>
-            <div class="upgrade-desc">${upg.desc}</div>
-          </div>
-          <button class="btn" ${canAfford ? '' : 'disabled'} data-id="${upg.id}">
-            💎 ${cost}
-          </button>
-        `;
-
-        row.querySelector('button').addEventListener('click', () => {
-          if (state.stones < cost) return;
-          state.stones -= cost;
-          upg.level += 1;
-          state.lastAction = 'upgrade';
-          addLog(upg.title, `Naik ke Lv.${upg.level} (-${cost} Spirit Stones)`);
-          renderAll();
-        });
-
-        el.upgradeList.appendChild(row);
+        row.className = 'hist-item';
+        row.innerHTML = `<span>${item.label}</span><code>${item.full}</code>`;
+        row.addEventListener('click', () => syncCommand(item.full));
+        el.historyList.appendChild(row);
       });
     }
 
-    function renderAll() {
-      const realm = REALMS[state.realmIndex];
-      const perClick = getPerClickQi();
-      const passiveSec = getPassiveQiPerSec();
-      const pct = Math.min(100, Math.round((state.qi / realm.reqQi) * 100));
-      const canBreakthrough = state.qi >= realm.reqQi && state.realmIndex < REALMS.length - 1;
-
-      el.avatarGlyph.textContent = realm.glyph;
-      el.realmLabel.textContent = realm.name;
-      el.powerSummary.textContent = `Kekuatan Roh: ${getPowerScore()} • Pasif +${passiveSec} Qi/detik`;
-      el.qiText.textContent = `${Math.floor(state.qi)} / ${realm.reqQi} Qi (${pct}%)`;
-      el.qiBar.style.width = `${pct}%`;
-
-      el.statStones.textContent = state.stones;
-      el.statPerClick.textContent = `+${perClick} Qi`;
-      el.statStage.textContent = `Lv. ${state.realmIndex + 1}`;
-
-      el.btnBreakthrough.disabled = !canBreakthrough;
-
-      renderUpgrades();
-      updateWALinks();
-    }
-
-    el.btnCultivate.addEventListener('click', () => {
-      const realm = REALMS[state.realmIndex];
-      const gainQi = getPerClickQi();
-      const gainStones = getStoneGain();
-      state.qi = Math.min(realm.reqQi, state.qi + gainQi);
-      state.stones += gainStones;
-      state.lastAction = 'kultivasi';
-      addLog('Kultivasi Berhasil', `+${gainQi} Qi dan +${gainStones} Spirit Stones`);
-      renderAll();
+    document.querySelectorAll('[data-cmd]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const cmd = btn.getAttribute('data-cmd');
+        syncCommand(cmd, `Aksi ${cmd}`);
+      });
     });
 
-    el.btnBreakthrough.addEventListener('click', () => {
-      const realm = REALMS[state.realmIndex];
-      if (state.qi < realm.reqQi || state.realmIndex >= REALMS.length - 1) return;
-      state.qi = 0;
-      state.realmIndex += 1;
-      state.stones += 15;
-      state.lastAction = 'breakthrough';
-      addLog('Terobosan Realm!', `Masuk ke ${REALMS[state.realmIndex].name} (+15 Spirit Stones)`);
-      renderAll();
+    document.getElementById('act-masak').addEventListener('click', () => {
+      const a = el.itemA.value.trim() || 'bahan1';
+      const b = el.itemB.value.trim() || 'bahan2';
+      syncCommand(`masak ${a} + ${b}`, 'Pabrik Masak');
     });
 
-    el.waNumber.addEventListener('input', updateWALinks);
+    document.getElementById('act-tempa').addEventListener('click', () => {
+      const a = el.itemA.value.trim() || 'bijih1';
+      const b = el.itemB.value.trim() || 'bijih2';
+      syncCommand(`tempa ${a} + ${b}`, 'Pabrik Tempa');
+    });
 
-    el.btnCopyCmd.addEventListener('click', async () => {
-      const text = buildWACommand();
+    document.getElementById('act-lebur').addEventListener('click', () => {
+      const brg = el.itemA.value.trim() || 'item';
+      const jml = el.itemB.value.trim() || '1';
+      syncCommand(`lebur ${brg} ${jml}`, 'Daur Ulang Lebur');
+    });
+
+    document.getElementById('act-jual').addEventListener('click', () => {
+      const brg = el.itemA.value.trim() || 'item';
+      const jml = el.itemB.value.trim() || '1';
+      const hrg = el.itemC.value.trim() || '100';
+      syncCommand(`jual ${brg} ${jml} ${hrg}`, 'Bursa Jual');
+    });
+
+    document.getElementById('act-upgrade').addEventListener('click', () => {
+      const nama = el.targetInput.value.trim() || 'markas';
+      syncCommand(`upgrade ${nama}`, 'Upgrade Negara');
+    });
+
+    document.getElementById('act-kapal').addEventListener('click', () => {
+      const id = el.targetInput.value.trim() || '1';
+      syncCommand(`kirimkapal ${id}`, 'Pelabuhan');
+    });
+
+    document.getElementById('act-duel').addEventListener('click', () => {
+      const tag = el.targetInput.value.trim() || '@target';
+      const bet = el.amountInput.value.trim() || '50';
+      syncCommand(`duel ${tag} ${bet}`, 'Duel Pusaka');
+    });
+
+    document.getElementById('act-soulbuy').addEventListener('click', () => {
+      const id = el.targetInput.value.trim() || '1';
+      syncCommand(`soulbuy ${id}`, 'Kuil Soulshop');
+    });
+
+    el.btnCopy.addEventListener('click', async () => {
       try {
-        await navigator.clipboard.writeText(text);
-        el.btnCopyCmd.textContent = 'Tersalin!';
-        setTimeout(() => { el.btnCopyCmd.textContent = 'Salin'; }, 1400);
+        await navigator.clipboard.writeText(state.command);
+        el.btnCopy.textContent = '✅ Tersalin';
+        setTimeout(() => { el.btnCopy.textContent = '📋 Salin Command'; }, 1400);
       } catch {
-        addLog('Info', `Perintah siap pakai: ${text}`);
+        el.btnCopy.textContent = 'Siap kirim';
       }
     });
 
-    // Aliran Qi pasif ringan tiap detik
-    setInterval(() => {
-      const realm = REALMS[state.realmIndex];
-      const passive = getPassiveQiPerSec();
-      if (state.qi < realm.reqQi) {
-        state.qi = Math.min(realm.reqQi, Number((state.qi + passive).toFixed(1)));
-        const pct = Math.min(100, Math.round((state.qi / realm.reqQi) * 100));
-        el.qiText.textContent = `${Math.floor(state.qi)} / ${realm.reqQi} Qi (${pct}%)`;
-        el.qiBar.style.width = `${pct}%`;
-        el.btnBreakthrough.disabled = !(state.qi >= realm.reqQi && state.realmIndex < REALMS.length - 1);
-      }
-    }, 1000);
+    el.waPhone.addEventListener('input', () => syncCommand(state.command));
+    el.prefixInput.addEventListener('input', () => syncCommand(state.command));
 
-    // Opsional sinkronisasi awal jika bot mengekspor world-state.json
     fetch('./world-state.json')
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (!data) return;
-        if (typeof data.realmIndex === 'number' && REALMS[data.realmIndex]) {
-          state.realmIndex = data.realmIndex;
+        if (data && data.weather) {
+          el.weatherPill.textContent = `🌦️ ${data.weather}`;
         }
-        if (typeof data.qi === 'number') state.qi = data.qi;
-        if (typeof data.stones === 'number') state.stones = data.stones;
-        el.syncBadge.textContent = '● Tersinkron Bot';
-        el.syncBadge.style.color = '#86efac';
-        addLog('Sinkronisasi Snapshot', 'Data awal dimuat dari bot WA.');
-        renderAll();
       })
       .catch(() => {});
 
-    addLog('Selamat Datang', 'Klik Kultivasi atau Upgrade untuk menaikkan progres lalu kirim ke WA.');
-    renderAll();
+    syncCommand('kultivasi', 'Default');
   </script>
 </body>
 </html>
